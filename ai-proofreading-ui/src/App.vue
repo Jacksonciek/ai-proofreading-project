@@ -1,0 +1,761 @@
+<template>
+  <div
+    class="min-h-screen bg-gradient-to-br from-emerald-900 via-slate-900 to-black relative overflow-hidden"
+  >
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div
+        class="absolute -top-40 -right-40 w-80 h-80 bg-emerald-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"
+      ></div>
+      <div
+        class="absolute -bottom-40 -left-40 w-80 h-80 bg-white rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse delay-1000"
+      ></div>
+      <div
+        class="absolute top-40 left-1/2 w-60 h-60 bg-emerald-300 rounded-full mix-blend-multiply filter blur-xl opacity-15 animate-bounce delay-500"
+      ></div>
+    </div>
+
+    <div class="relative z-10 mt-16 container mx-auto px-4 py-8">
+      <!-- Header -->
+      <header class="text-center mb-12 animate-fade-in">
+        <h1
+          class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-green-950 via-emerald-100 to-white text-transparent bg-clip-text"
+        >
+          AI Proofreading
+        </h1>
+        <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+          Transform your writing with advanced AI-powered proofreading
+          technology
+        </p>
+      </header>
+
+      <!-- Main Card -->
+      <div class="max-w-4xl mx-auto">
+        <!-- Input Section -->
+        <div class="glass-card mb-8 p-6 md:p-8 rounded-2xl animate-slide-up">
+          <div class="flex flex-col md:flex-row gap-4 mb-6">
+            <!-- Mode Selection -->
+            <div class="flex bg-black/20 rounded-xl p-1 flex-shrink-0">
+              <button
+                v-for="mode in modes"
+                :key="mode.id"
+                @click="activeMode = mode.id"
+                :class="[
+                  'px-4 py-2 rounded-lg transition-all cursor-pointer duration-300 text-sm font-medium',
+                  activeMode === mode.id
+                    ? 'bg-emerald-500 text-white shadow-lg transform scale-105'
+                    : 'text-gray-300 hover:text-white hover:bg-white/10',
+                ]"
+              >
+                {{ mode.label }}
+              </button>
+            </div>
+
+            <!-- Language Selection -->
+            <select
+              v-model="selectedLanguage"
+              class="glass-input cursor-pointer text-black flex-shrink-0 min-w-[140px]"
+            >
+              <option value="indonesian" class="text-black">Indonesian</option>
+              <option value="english" class="text-black">English</option>
+            </select>
+          </div>
+
+          <!-- Text Input Mode -->
+          <div v-if="activeMode === 'text'" class="space-y-4">
+            <textarea
+              v-model="textInput"
+              placeholder="Enter your text here for proofreading..."
+              class="glass-input w-full h-40 resize-none"
+              :disabled="isLoading"
+            ></textarea>
+
+            <button
+              @click="proofreadText"
+              :disabled="!textInput.trim() || isLoading"
+              class="btn-primary cursor-pointer  w-full md:w-auto"
+            >
+              <span v-if="isLoading" class="flex items-center gap-2">
+                <div
+                  class="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                ></div>
+                Processing...
+              </span>
+              <span v-else>Proofread Text</span>
+            </button>
+          </div>
+
+          <!-- Document Upload Mode -->
+          <div v-else class="space-y-4">
+            <div
+              @drop.prevent="handleFileDrop"
+              @dragover.prevent
+              @dragenter.prevent
+              :class="[
+                'border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300',
+                isDragging
+                  ? 'border-emerald-400 bg-emerald-400/10'
+                  : 'border-gray-500 hover:border-emerald-400',
+              ]"
+            >
+              <input
+                ref="fileInput"
+                type="file"
+                @change="handleFileSelect"
+                accept=".txt,.doc,.docx,.pdf"
+                class="hidden"
+                :disabled="isLoading"
+              />
+
+              <div class="text-gray-300">
+                <svg
+                  class="w-12 h-12 mx-auto mb-4 text-emerald-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                  />
+                </svg>
+                <p class="text-lg mb-2">Drop your document here or</p>
+                <button
+                  @click="$refs.fileInput.click()"
+                  class="text-emerald-400 hover:text-emerald-300 font-medium"
+                  :disabled="isLoading"
+                >
+                  browse files
+                </button>
+                <p class="text-sm text-gray-400 mt-2">
+                  Supports .txt, .doc, .docx, .pdf
+                </p>
+              </div>
+            </div>
+
+            <div v-if="selectedFile" class="glass-card p-4 rounded-lg">
+              <div class="flex items-center gap-3">
+                <svg
+                  class="w-8 h-8 text-emerald-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+                <div class="flex-1">
+                  <p class="text-white font-medium">{{ selectedFile.name }}</p>
+                  <p class="text-gray-400 text-sm">
+                    {{ formatFileSize(selectedFile.size) }}
+                  </p>
+                </div>
+                <button
+                  @click="selectedFile = null"
+                  class="text-gray-400 hover:text-red-400 transition-colors"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button
+              @click="proofreadDocument"
+              :disabled="!selectedFile || isLoading"
+              class="btn-primary cursor-pointer w-full md:w-auto"
+            >
+              <span v-if="isLoading" class="flex items-center gap-2">
+                <div
+                  class="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                ></div>
+                Processing Document...
+              </span>
+              <span v-else>Proofread Document</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div v-if="results.length > 0" class="space-y-6">
+          <div
+            v-for="(result, index) in results"
+            :key="index"
+            class="glass-card p-6 md:p-8 rounded-2xl animate-slide-up"
+            :style="{ animationDelay: `${index * 0.1}s` }"
+          >
+            <div class="mb-6">
+              <h3
+                class="text-xl font-semibold text-white mb-4 flex items-center gap-2"
+              >
+                <svg
+                  class="w-6 h-6 text-emerald-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                Proofreading Result
+                {{ results.length > 1 ? `#${index + 1}` : "" }}
+              </h3>
+            </div>
+
+            <!-- Original vs Corrected Text -->
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <!-- Original Text -->
+              <div class="space-y-3">
+                <h4
+                  class="text-lg font-medium text-gray-300 flex items-center gap-2"
+                >
+                  <span class="w-3 h-3 bg-red-400 rounded-full"></span>
+                  Original Text
+                </h4>
+                <div class="glass-card p-4 rounded-lg max-h-60 overflow-y-auto">
+                  <p class="text-gray-300 leading-relaxed whitespace-pre-wrap">
+                    {{ result.original_text }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Corrected Text -->
+              <div class="space-y-3">
+                <h4
+                  class="text-lg font-medium text-gray-300 flex items-center gap-2"
+                >
+                  <span class="w-3 h-3 bg-emerald-400 rounded-full"></span>
+                  Corrected Text
+                </h4>
+                <div class="glass-card p-4 rounded-lg max-h-60 overflow-y-auto">
+                  <p class="text-white leading-relaxed whitespace-pre-wrap">
+                    {{ result.edited_text }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary -->
+            <div v-if="result.condensed_summary" class="mb-6">
+              <h4 class="text-lg font-medium text-gray-300 mb-3">Summary</h4>
+              <div class="glass-card p-4 rounded-lg">
+                <p class="text-gray-300 italic">
+                  {{ result.condensed_summary }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap gap-3">
+              <button @click="toggleDetails(index)" class="btn-secondary">
+                <span class="flex items-center gap-2">
+                  <svg
+                    :class="[
+                      'w-4 h-4 transition-transform',
+                      showDetails[index] ? 'rotate-180' : '',
+                    ]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                  {{ showDetails[index] ? "Hide" : "Show" }} Details
+                </span>
+              </button>
+
+              <button
+                @click="copyToClipboard(result.edited_text)"
+                class="btn-secondary"
+              >
+                <span class="flex items-center gap-2">
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                  Copy Result
+                </span>
+              </button>
+
+              <a
+                v-if="result.xlsx_url"
+                :href="result.xlsx_url"
+                target="_blank"
+                class="btn-secondary"
+              >
+                <span class="flex items-center gap-2">
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                  Download Report
+                </span>
+              </a>
+            </div>
+
+            <!-- Detailed Annotations -->
+            <transition
+              enter-active-class="transition-all duration-500 ease-out"
+              enter-from-class="opacity-0 max-h-0"
+              enter-to-class="opacity-100 max-h-96"
+              leave-active-class="transition-all duration-300 ease-in"
+              leave-from-class="opacity-100 max-h-96"
+              leave-to-class="opacity-0 max-h-0"
+            >
+              <div
+                v-show="showDetails[index]"
+                class="mt-6 space-y-4 overflow-hidden"
+              >
+                <h4 class="text-lg font-medium text-gray-300">
+                  Detailed Corrections
+                </h4>
+                <div class="space-y-3 max-h-80 overflow-y-auto">
+                  <div
+                    v-for="(
+                      annotation, annotationIndex
+                    ) in result.annotation_list"
+                    :key="annotationIndex"
+                    class="glass-card p-4 rounded-lg"
+                  >
+                    <div class="grid md:grid-cols-2 gap-4 mb-3">
+                      <div>
+                        <h5 class="text-sm font-medium text-red-400 mb-2">
+                          Original:
+                        </h5>
+                        <p
+                          class="text-gray-300 text-sm bg-red-900/20 p-2 rounded border-l-2 border-red-400"
+                        >
+                          {{ annotation.original_text || "(no text)" }}
+                        </p>
+                      </div>
+                      <div>
+                        <h5 class="text-sm font-medium text-emerald-400 mb-2">
+                          Corrected:
+                        </h5>
+                        <p
+                          class="text-white text-sm bg-emerald-900/20 p-2 rounded border-l-2 border-emerald-400"
+                        >
+                          {{ annotation.corrected_text }}
+                        </p>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 class="text-sm font-medium text-gray-400 mb-2">
+                        Explanation:
+                      </h5>
+                      <p class="text-gray-300 text-sm leading-relaxed">
+                        {{ annotation.comments }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </transition>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <transition
+      enter-active-class="transition-all duration-300 ease-out"
+      enter-from-class="opacity-0 translate-y-full"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition-all duration-300 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 translate-y-full"
+    >
+      <div
+        v-if="toast.show"
+        :class="[
+          'fixed bottom-6 right-6 glass-card p-4 rounded-lg shadow-lg z-50',
+          toast.type === 'success' ? 'border-emerald-400' : 'border-red-400',
+        ]"
+      >
+        <div class="flex items-center gap-3">
+          <svg
+            v-if="toast.type === 'success'"
+            class="w-5 h-5 text-emerald-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
+          <svg
+            v-else
+            class="w-5 h-5 text-red-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+          <span class="text-white">{{ toast.message }}</span>
+        </div>
+      </div>
+    </transition>
+  </div>
+</template>
+
+<script>
+import { ref, reactive, onMounted } from "vue";
+
+export default {
+  name: "AIProofreadingApp",
+  setup() {
+    // Reactive data
+    const activeMode = ref("text");
+    const selectedLanguage = ref("indonesian");
+    const textInput = ref("");
+    const selectedFile = ref(null);
+    const isLoading = ref(false);
+    const isDragging = ref(false);
+    const results = ref([]);
+    const showDetails = ref({});
+
+    const toast = reactive({
+      show: false,
+      message: "",
+      type: "success",
+    });
+
+    const modes = [
+      { id: "text", label: "Text Input" },
+      { id: "document", label: "Document Upload" },
+    ];
+
+    // Get API host from environment
+    const apiHost = import.meta.env.VITE_API_HOST;
+
+    // Methods
+    const showToast = (message, type = "success") => {
+      toast.message = message;
+      toast.type = type;
+      toast.show = true;
+      setTimeout(() => {
+        toast.show = false;
+      }, 3000);
+    };
+
+    const proofreadText = async () => {
+      if (!textInput.value.trim()) return;
+
+      isLoading.value = true;
+      try {
+        const response = await fetch(`${apiHost}/api/proofread/text`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            text_input: textInput.value,
+            language: selectedLanguage.value,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data.status === "PROOF-OK") {
+          results.value = data.response;
+          showToast("Text proofread successfully!");
+        } else {
+          throw new Error(data.message || "Failed to proofread text");
+        }
+      } catch (error) {
+        console.error("Error proofreading text:", error);
+        showToast("Failed to proofread text. Please try again.", "error");
+      } finally {
+        isLoading.value = false;
+      }
+    };
+
+    const proofreadDocument = async () => {
+      if (!selectedFile.value) return;
+
+      isLoading.value = true;
+      const formData = new FormData();
+      formData.append("document", selectedFile.value);
+      formData.append("language", selectedLanguage.value);
+
+      try {
+        const response = await fetch(`${apiHost}/api/proofread/document`, {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (data.status === "PROOF-OK") {
+          // Flatten the results from document response
+          results.value = data.response.flatMap((item) => item.result || []);
+          showToast("Document proofread successfully!");
+        } else {
+          throw new Error(data.message || "Failed to proofread document");
+        }
+      } catch (error) {
+        console.error("Error proofreading document:", error);
+        showToast("Failed to proofread document. Please try again.", "error");
+      } finally {
+        isLoading.value = false;
+      }
+    };
+
+    const handleFileSelect = (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        selectedFile.value = file;
+      }
+    };
+
+    const handleFileDrop = (event) => {
+      isDragging.value = false;
+      const file = event.dataTransfer.files[0];
+      if (file) {
+        selectedFile.value = file;
+      }
+    };
+
+    const formatFileSize = (bytes) => {
+      if (bytes === 0) return "0 Bytes";
+      const k = 1024;
+      const sizes = ["Bytes", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    };
+
+    const toggleDetails = (index) => {
+      showDetails.value[index] = !showDetails.value[index];
+    };
+
+    const copyToClipboard = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Text copied to clipboard!");
+      } catch (error) {
+        console.error("Failed to copy text:", error);
+        showToast("Failed to copy text", "error");
+      }
+    };
+
+    // Lifecycle
+    onMounted(() => {
+      // Add drag event listeners
+      document.addEventListener("dragenter", (e) => {
+        e.preventDefault();
+        isDragging.value = true;
+      });
+
+      document.addEventListener("dragleave", (e) => {
+        if (!e.relatedTarget) {
+          isDragging.value = false;
+        }
+      });
+
+      document.addEventListener("drop", (e) => {
+        e.preventDefault();
+        isDragging.value = false;
+      });
+    });
+
+    return {
+      activeMode,
+      selectedLanguage,
+      textInput,
+      selectedFile,
+      isLoading,
+      isDragging,
+      results,
+      showDetails,
+      toast,
+      modes,
+      proofreadText,
+      proofreadDocument,
+      handleFileSelect,
+      handleFileDrop,
+      formatFileSize,
+      toggleDetails,
+      copyToClipboard,
+    };
+  },
+};
+</script>
+
+<style scoped>
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: white;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.7);
+}
+</style>
