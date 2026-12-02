@@ -21,23 +21,16 @@
         <h1
           class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-green-950 via-emerald-100 to-white text-transparent bg-clip-text"
         >
-          AI Proofreading
+          AI Proofreading | Jacksonciek
         </h1>
         <p class="text-lg text-gray-300 max-w-2xl mx-auto">
           Transform your writing with advanced AI-powered proofreading
           technology
         </p>
-        <div class="mt-4 flex flex-col items-center gap-1">
-          <span
-            class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/40"
-          >
-            Demo mode
-          </span>
-          <p class="text-xs text-gray-400">
-            Versi asli: Flask + LangChain + OpenAI GPT-4.1 + Cloudinary. Demo
-            ini memakai hasil yang sudah disiapkan, tanpa backend.
-          </p>
-        </div>
+        <p class="mt-4 text-xs text-gray-400">
+          Original version: Flask + LangChain + OpenAI GPT-4.1 + Cloudinary.
+          This demo uses prepared results, with no backend.
+        </p>
       </header>
 
       <!-- Main Card -->
@@ -46,7 +39,7 @@
         <div class="glass-card mb-8 p-6 md:p-8 rounded-2xl animate-slide-up">
           <div class="flex flex-col md:flex-row gap-4 mb-6">
             <!-- Mode Selection -->
-            <div class="flex bg-black/20 rounded-xl p-1 flex-shrink-0">
+            <div data-tour="modes" class="flex bg-black/20 rounded-xl p-1 flex-shrink-0">
               <button
                 v-for="mode in modes"
                 :key="mode.id"
@@ -64,6 +57,7 @@
 
             <!-- Language Selection -->
             <select
+              data-tour="language"
               v-model="selectedLanguage"
               class="glass-input cursor-pointer text-black flex-shrink-0 min-w-[140px]"
             >
@@ -72,6 +66,7 @@
             </select>
 
             <button
+              data-tour="reset"
               @click="resetDemo"
               class="btn-secondary flex-shrink-0 md:ml-auto"
               :disabled="isLoading"
@@ -81,7 +76,7 @@
           </div>
 
           <!-- Demo scenario chips -->
-          <div class="flex flex-wrap gap-2 mb-4">
+          <div data-tour="chips" class="flex flex-wrap gap-2 mb-4">
             <button
               v-for="s in scenarios"
               :key="s.id"
@@ -102,12 +97,13 @@
           <div v-if="activeMode === 'text'" class="space-y-4">
             <textarea
               :value="textInput"
-              placeholder="Demo mode: pilih salah satu contoh teks di atas"
+              placeholder="Demo mode: pick one of the sample texts above"
               class="glass-input w-full h-40 resize-none"
               readonly
             ></textarea>
 
             <button
+              data-tour="run"
               @click="proofreadText"
               :disabled="!textInput.trim() || isLoading"
               class="btn-primary cursor-pointer  w-full md:w-auto"
@@ -128,12 +124,12 @@
               class="border-2 border-dashed rounded-xl p-6 text-center border-gray-600 text-gray-400"
             >
               <p class="text-sm">
-                Demo mode: upload dinonaktifkan. Pilih salah satu dokumen contoh
-                di atas.
+                Demo mode: uploads are disabled. Pick one of the sample
+                documents above.
               </p>
             </div>
 
-            <div v-if="selectedFile" class="glass-card p-4 rounded-lg space-y-4">
+            <div v-if="selectedFile" data-tour="preview" class="glass-card p-4 rounded-lg space-y-4">
               <div class="flex items-center gap-3">
                 <svg
                   class="w-8 h-8 text-emerald-400"
@@ -150,7 +146,7 @@
                 </svg>
                 <div class="flex-1">
                   <p class="text-white font-medium">{{ selectedFile.name }}</p>
-                  <p class="text-gray-400 text-sm">Dokumen contoh (fiktif)</p>
+                  <p class="text-gray-400 text-sm">Sample document</p>
                 </div>
               </div>
               <iframe
@@ -161,6 +157,7 @@
             </div>
 
             <button
+              data-tour="run-doc"
               @click="proofreadDocument"
               :disabled="!selectedFile || isLoading"
               class="btn-primary cursor-pointer w-full md:w-auto"
@@ -207,7 +204,7 @@
             </div>
 
             <!-- Original vs Corrected Text -->
-            <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div :data-tour="index === 0 ? 'results' : null" class="grid md:grid-cols-2 gap-6 mb-6">
               <!-- Original Text -->
               <div class="space-y-3">
                 <h4
@@ -250,7 +247,7 @@
             </div>
 
             <!-- Actions -->
-            <div class="flex flex-wrap gap-3">
+            <div :data-tour="index === 0 ? 'actions' : null" class="flex flex-wrap gap-3">
               <button @click="toggleDetails(index)" class="btn-secondary">
                 <span class="flex items-center gap-2">
                   <svg
@@ -320,13 +317,13 @@
                 target="_blank"
                 class="btn-secondary"
               >
-                Lihat sumber
+                View source
               </a>
             </div>
 
             <p v-if="resultSource" class="mt-3 text-xs text-gray-400">
-              Sumber: {{ resultSource.label
-              }}{{ result.page ? `, halaman ${result.page}` : "" }}
+              Source: {{ resultSource.label
+              }}{{ result.page ? `, page ${result.page}` : "" }}
             </p>
 
             <!-- Detailed Annotations -->
@@ -392,6 +389,22 @@
       </div>
     </div>
 
+    <footer class="relative z-10 text-center text-xs text-gray-500 px-4 pb-8">
+      © 2026 Jackson Lawrence. All rights reserved. Licensed for viewing only.
+      No use without written permission.
+    </footer>
+
+    <!-- Demo mode badge -->
+    <div class="demo-badge fixed bottom-4 left-4 z-40 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/40 backdrop-blur">
+      <span class="relative flex w-2 h-2">
+        <span class="absolute inline-flex w-full h-full rounded-full bg-amber-300 opacity-75 animate-ping"></span>
+        <span class="relative inline-flex w-2 h-2 rounded-full bg-amber-400"></span>
+      </span>
+      Demo mode
+    </div>
+
+    <GuidedTour :steps="tourSteps" @finish="finishTour" />
+
     <!-- Toast Notification -->
     <transition
       enter-active-class="transition-all duration-300 ease-out"
@@ -445,11 +458,13 @@
 </template>
 
 <script>
-import { ref, reactive, computed, watch } from "vue";
+import { ref, reactive, computed, watch, nextTick } from "vue";
 import * as api from "./api/proofread.js";
+import GuidedTour from "./components/GuidedTour.vue";
 
 export default {
   name: "AIProofreadingApp",
+  components: { GuidedTour },
   setup() {
     // Reactive data
     const activeMode = ref("text");
@@ -590,7 +605,101 @@ export default {
       }
     };
 
+    // Guided demo tour, shown on every page load. Each step prepares the
+    // page state it explains, so the visitor sees the real flow happen.
+    const useScenario = async (mode, language, id) => {
+      activeMode.value = mode;
+      selectedLanguage.value = language;
+      await nextTick(); // let the mode/language watcher run first
+      resetDemo();
+      if (id) selectScenario(api.getScenarios(mode, language).find((s) => s.id === id));
+    };
+
+    const finishTour = async () => {
+      activeMode.value = "text";
+      selectedLanguage.value = "indonesian";
+      await nextTick();
+      resetDemo();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const tourSteps = [
+      {
+        title: "Welcome to AI Proofreading",
+        text: "This app checks grammar, sentence structure, punctuation and capitalization in English and Indonesian, then explains every correction. This quick tour walks you through a full proofreading run.",
+      },
+      {
+        target: "modes",
+        title: "Two ways to proofread",
+        text: "Text Input proofreads a pasted paragraph. Document Upload proofreads a whole PDF, paragraph by paragraph. We start with Text Input.",
+        before: async () => { activeMode.value = "text"; },
+      },
+      {
+        target: "language",
+        title: "Pick the language",
+        text: "Each language has its own proofreading rules. We switched it to English for this example.",
+        before: async () => { await useScenario("text", "english", null); },
+      },
+      {
+        target: "chips",
+        title: "Choose a sample text",
+        text: "In demo mode you pick a prepared sample instead of typing. We selected “Rainy day sale”, a paragraph full of tense, capitalization and punctuation mistakes.",
+        before: async () => { await useScenario("text", "english", "en-1"); },
+      },
+      {
+        target: "run",
+        title: "Run the proofreader",
+        text: "This button sends the text to the proofreading engine. Press Next and we will run it for you.",
+        before: async () => { await useScenario("text", "english", "en-1"); },
+      },
+      {
+        target: "results",
+        title: "Original vs. corrected",
+        text: "The result shows your original text next to the corrected version, plus a one-line summary of the paragraph.",
+        before: async () => {
+          await useScenario("text", "english", "en-1");
+          await proofreadText();
+        },
+      },
+      {
+        target: "actions",
+        title: "See every correction",
+        text: "Show Details lists each change with the original words, the fix and the reason. You can also copy the result or download a CSV report.",
+        before: async () => {
+          if (!results.value.length) {
+            await useScenario("text", "english", "en-1");
+            await proofreadText();
+          }
+          showDetails.value = { 0: true };
+        },
+      },
+      {
+        target: "preview",
+        title: "Proofread a whole document",
+        text: "Now Document Upload. We picked a real two-page Indonesian test PDF written in very informal language. You can preview it right here.",
+        before: async () => {
+          await useScenario("document", "indonesian", "doc-id-2");
+        },
+      },
+      {
+        target: "results",
+        title: "Results per paragraph",
+        text: "Each paragraph of the document gets its own result card (scroll down after the tour to see all four), rewritten into standard Indonesian. View source opens the PDF on the exact page the paragraph came from.",
+        before: async () => {
+          await useScenario("document", "indonesian", "doc-id-2");
+          await proofreadDocument();
+        },
+      },
+      {
+        target: "reset",
+        title: "Your turn",
+        text: "Reset demo clears everything. Try the other samples in both modes and languages. Enjoy!",
+      },
+    ];
+
     return {
+      tourSteps,
+      finishTour,
       activeMode,
       selectedLanguage,
       textInput,
@@ -616,6 +725,15 @@ export default {
 </script>
 
 <style scoped>
+.demo-badge {
+  animation: demo-badge-float 3s ease-in-out infinite;
+}
+
+@keyframes demo-badge-float {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+  50% { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(251, 191, 36, 0.25); }
+}
+
 .glass-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
