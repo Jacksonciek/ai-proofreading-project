@@ -1,9 +1,0 @@
-docx2pdf
-openpyxl
-cloudinary
-langchain_openai
-dotenv
-flask
-flask_cors
-PyMuPDF
-langchain
