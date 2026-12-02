@@ -7,7 +7,7 @@
       "label": "Rainy day sale",
       "input": "she dont like going to the store because it was far and raining outside. so she stayed but then her friend called and told her that there was a sale. so she go anyway with no umbrella and got very wet but happy.",
       "source": {
-        "label": "tests/grammar_linter_test.py (versi asli), paragraf #1"
+        "label": "Original test suite (grammar_linter_test.py), paragraph #1"
       },
       "output": [
         {
@@ -51,7 +51,7 @@
       "label": "Pizza lover",
       "input": "my favorite food is pizza and i eat it all the time. sometime i put pineapples and sometime not. but its good either way you should try pizza.",
       "source": {
-        "label": "tests/grammar_linter_test.py (versi asli), paragraf #7"
+        "label": "Original test suite (grammar_linter_test.py), paragraph #7"
       },
       "output": [
         {
@@ -105,7 +105,7 @@
       "label": "Closed shop",
       "input": "yesterday went i to the shop and saw many peoples buying stuffs. but the line was long so i leaved. then i came back but it was closed already.",
       "source": {
-        "label": "tests/grammar_linter_test.py (versi asli), paragraf #8"
+        "label": "Original test suite (grammar_linter_test.py), paragraph #8"
       },
       "output": [
         {
@@ -151,10 +151,10 @@
       "id": "id-1",
       "mode": "text",
       "language": "indonesian",
-      "label": "Rapat kantor",
+      "label": "Office meeting",
       "input": "kemarin saya pergi kantor untuk rapat tapi ternyata rapat nya di batalkan. Saya merasa kesal karena sudah datang jauh jauh dari rumah",
       "source": {
-        "label": "Contoh fiktif untuk demo"
+        "label": "Fictional sample for this demo"
       },
       "output": [
         {
@@ -205,10 +205,10 @@
       "id": "id-2",
       "mode": "text",
       "language": "indonesian",
-      "label": "Toko kue Bu Sari",
+      "label": "Bu Sari bakery",
       "input": "Toko kue bu sari yang berada di jalan melati selalu ramai pembeli nya datang dari berbagai kota. mereka suka kue lapis nya karena rasanya enak dan harga nya murah",
       "source": {
-        "label": "Contoh fiktif untuk demo"
+        "label": "Fictional sample for this demo"
       },
       "output": [
         {
@@ -259,10 +259,10 @@
       "id": "id-3",
       "mode": "text",
       "language": "indonesian",
-      "label": "Stok barang habis",
+      "label": "Out of stock",
       "input": "Saya kemarin pergi ke toko, terus dia bilang kalo barang yang saya mau itu udah nggak ada stok lagi jadi saya bingung mau beli apa akhirnya saya pulang aja padahal udah jauh-jauh datang naik angkot juga panas banget dan lama banget nunggunya sampe cape.",
       "source": {
-        "label": "Postman collection versi asli, request \"Proofread Text\""
+        "label": "Original Postman collection, \"Proofread Text\" request"
       },
       "output": [
         {
@@ -301,7 +301,7 @@
       "label": "meeting-notes-en.pdf",
       "input": "samples/meeting-notes-en.pdf",
       "source": {
-        "label": "meeting-notes-en.pdf, halaman 1 (contoh fiktif)",
+        "label": "meeting-notes-en.pdf (fictional sample)",
         "pdf": "samples/meeting-notes-en.pdf",
         "page": 1
       },
@@ -391,7 +391,7 @@
       "label": "surat-izin-id.pdf",
       "input": "samples/surat-izin-id.pdf",
       "source": {
-        "label": "surat-izin-id.pdf, halaman 1 (contoh fiktif)",
+        "label": "surat-izin-id.pdf (fictional sample)",
         "pdf": "samples/surat-izin-id.pdf",
         "page": 1
       },
@@ -471,7 +471,7 @@
       "label": "Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf",
       "input": "samples/Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf",
       "source": {
-        "label": "Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf (data uji versi asli)",
+        "label": "Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf (original test document)",
         "pdf": "samples/Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf",
         "page": 1
       },
