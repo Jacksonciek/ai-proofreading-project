@@ -28,12 +28,14 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil statis di ai-proofreading-ui/dist
 ```
 
-## Deploy ke Netlify
-Live: https://ai-proofreading-jacksonciek.netlify.app
+## Deploy
+Live: https://ai-proofreading-jacksonciek.vercel.app (project Vercel `ai-proofreading-jacksonciek`)
 
-`netlify.toml` sudah mengatur semuanya (base `ai-proofreading-ui`, build `npm run build`, publish `dist`). Tidak perlu environment variable.
-- **Lewat Git:** Netlify → Add new site → Import from Git → pilih repo ini, branch `master`.
-- **Manual:** `cd ai-proofreading-ui && npm run build`, lalu drag folder `dist` ke Netlify.
+**Vercel (dipakai sekarang)**: `vercel.json` sudah mengatur install, build, dan output `ai-proofreading-ui/dist`. Tidak perlu env var.
+- Lewat CLI (cara deploy saat ini): `cd ai-proofreading-ui && npm run build`, lalu dari folder `dist` jalankan `npx vercel deploy --prod` dan pilih project `ai-proofreading-jacksonciek`.
+- Lewat Git: Vercel → Add New → Project → import repo ini, Production Branch `master`.
+
+**Netlify (cadangan)**: `netlify.toml` juga tersedia. Situs `ai-proofreading-jacksonciek` sudah dibuat di Netlify, tapi belum bisa deploy karena kredit akun habis.
 
 ## Panduan dan flow demo
 - Setiap kali halaman dibuka, muncul guided tour 10 langkah yang menjalankan alur utama secara otomatis (bisa Back/Skip, tombol panah, Esc).

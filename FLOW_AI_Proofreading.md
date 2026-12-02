@@ -1,6 +1,6 @@
 # AI Proofreading — Demo Flow
 
-**Live demo:** https://ai-proofreading-jacksonciek.netlify.app
+**Live demo:** https://ai-proofreading-jacksonciek.vercel.app
 
 ## What it is
 AI Proofreading is a web app that checks writing for grammar, sentence structure, punctuation and capitalization in **English** and **Indonesian**. Instead of silently rewriting the text, it shows the original next to the corrected version, summarizes each paragraph, and explains every single correction, so the writer learns why something was wrong.
