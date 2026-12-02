@@ -27,6 +27,17 @@
           Transform your writing with advanced AI-powered proofreading
           technology
         </p>
+        <div class="mt-4 flex flex-col items-center gap-1">
+          <span
+            class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/40"
+          >
+            Demo mode
+          </span>
+          <p class="text-xs text-gray-400">
+            Versi asli: Flask + LangChain + OpenAI GPT-4.1 + Cloudinary. Demo
+            ini memakai hasil yang sudah disiapkan, tanpa backend.
+          </p>
+        </div>
       </header>
 
       <!-- Main Card -->
@@ -59,15 +70,41 @@
               <option value="indonesian" class="text-black">Indonesian</option>
               <option value="english" class="text-black">English</option>
             </select>
+
+            <button
+              @click="resetDemo"
+              class="btn-secondary flex-shrink-0 md:ml-auto"
+              :disabled="isLoading"
+            >
+              Reset demo
+            </button>
+          </div>
+
+          <!-- Demo scenario chips -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button
+              v-for="s in scenarios"
+              :key="s.id"
+              @click="selectScenario(s)"
+              :disabled="isLoading"
+              :class="[
+                'px-3 py-1.5 rounded-full text-sm border transition-all cursor-pointer',
+                selectedScenario && selectedScenario.id === s.id
+                  ? 'bg-emerald-500 border-emerald-400 text-white'
+                  : 'border-white/20 text-gray-300 hover:border-emerald-400 hover:text-white',
+              ]"
+            >
+              {{ s.label }}
+            </button>
           </div>
 
           <!-- Text Input Mode -->
           <div v-if="activeMode === 'text'" class="space-y-4">
             <textarea
-              v-model="textInput"
-              placeholder="Enter your text here for proofreading..."
+              :value="textInput"
+              placeholder="Demo mode: pilih salah satu contoh teks di atas"
               class="glass-input w-full h-40 resize-none"
-              :disabled="isLoading"
+              readonly
             ></textarea>
 
             <button
@@ -88,54 +125,15 @@
           <!-- Document Upload Mode -->
           <div v-else class="space-y-4">
             <div
-              @drop.prevent="handleFileDrop"
-              @dragover.prevent
-              @dragenter.prevent
-              :class="[
-                'border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300',
-                isDragging
-                  ? 'border-emerald-400 bg-emerald-400/10'
-                  : 'border-gray-500 hover:border-emerald-400',
-              ]"
+              class="border-2 border-dashed rounded-xl p-6 text-center border-gray-600 text-gray-400"
             >
-              <input
-                ref="fileInput"
-                type="file"
-                @change="handleFileSelect"
-                accept=".txt,.doc,.docx,.pdf"
-                class="hidden"
-                :disabled="isLoading"
-              />
-
-              <div class="text-gray-300">
-                <svg
-                  class="w-12 h-12 mx-auto mb-4 text-emerald-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                  />
-                </svg>
-                <p class="text-lg mb-2">Drop your document here or</p>
-                <button
-                  @click="$refs.fileInput.click()"
-                  class="text-emerald-400 hover:text-emerald-300 font-medium"
-                  :disabled="isLoading"
-                >
-                  browse files
-                </button>
-                <p class="text-sm text-gray-400 mt-2">
-                  Supports .txt, .doc, .docx, .pdf
-                </p>
-              </div>
+              <p class="text-sm">
+                Demo mode: upload dinonaktifkan. Pilih salah satu dokumen contoh
+                di atas.
+              </p>
             </div>
 
-            <div v-if="selectedFile" class="glass-card p-4 rounded-lg">
+            <div v-if="selectedFile" class="glass-card p-4 rounded-lg space-y-4">
               <div class="flex items-center gap-3">
                 <svg
                   class="w-8 h-8 text-emerald-400"
@@ -152,29 +150,14 @@
                 </svg>
                 <div class="flex-1">
                   <p class="text-white font-medium">{{ selectedFile.name }}</p>
-                  <p class="text-gray-400 text-sm">
-                    {{ formatFileSize(selectedFile.size) }}
-                  </p>
+                  <p class="text-gray-400 text-sm">Dokumen contoh (fiktif)</p>
                 </div>
-                <button
-                  @click="selectedFile = null"
-                  class="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
               </div>
+              <iframe
+                :src="selectedFile.url"
+                :title="selectedFile.name"
+                class="w-full h-72 rounded-lg bg-white"
+              ></iframe>
             </div>
 
             <button
@@ -312,12 +295,7 @@
                 </span>
               </button>
 
-              <a
-                v-if="result.xlsx_url"
-                :href="result.xlsx_url"
-                target="_blank"
-                class="btn-secondary"
-              >
+              <button @click="downloadReport" class="btn-secondary">
                 <span class="flex items-center gap-2">
                   <svg
                     class="w-4 h-4"
@@ -332,10 +310,23 @@
                       d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                     />
                   </svg>
-                  Download Report
+                  Download Report (CSV)
                 </span>
+              </button>
+
+              <a
+                v-if="resultSource && resultSource.pdf"
+                :href="`${resultSource.pdf}#page=${resultSource.page}`"
+                target="_blank"
+                class="btn-secondary"
+              >
+                Lihat sumber
               </a>
             </div>
+
+            <p v-if="resultSource" class="mt-3 text-xs text-gray-400">
+              Sumber: {{ resultSource.label }}
+            </p>
 
             <!-- Detailed Annotations -->
             <transition
@@ -453,7 +444,8 @@
 </template>
 
 <script>
-import { ref, reactive, onMounted } from "vue";
+import { ref, reactive, computed, watch } from "vue";
+import * as api from "./api/proofread.js";
 
 export default {
   name: "AIProofreadingApp",
@@ -463,8 +455,9 @@ export default {
     const selectedLanguage = ref("indonesian");
     const textInput = ref("");
     const selectedFile = ref(null);
+    const selectedScenario = ref(null);
+    const resultSource = ref(null);
     const isLoading = ref(false);
-    const isDragging = ref(false);
     const results = ref([]);
     const showDetails = ref({});
 
@@ -479,8 +472,10 @@ export default {
       { id: "document", label: "Document Upload" },
     ];
 
-    // Get API host from environment
-    const apiHost = import.meta.env.VITE_API_HOST;
+    // Demo scenarios for the current mode + language
+    const scenarios = computed(() =>
+      api.getScenarios(activeMode.value, selectedLanguage.value)
+    );
 
     // Methods
     const showToast = (message, type = "success") => {
@@ -492,26 +487,37 @@ export default {
       }, 3000);
     };
 
+    const selectScenario = (scenario) => {
+      selectedScenario.value = scenario;
+      if (scenario.mode === "text") {
+        textInput.value = scenario.input;
+      } else {
+        selectedFile.value = { name: scenario.label, url: scenario.input };
+      }
+    };
+
+    const resetDemo = () => {
+      selectedScenario.value = null;
+      textInput.value = "";
+      selectedFile.value = null;
+      results.value = [];
+      resultSource.value = null;
+      showDetails.value = {};
+    };
+
+    // Changing mode or language invalidates the selected example
+    watch([activeMode, selectedLanguage], resetDemo);
+
     const proofreadText = async () => {
       if (!textInput.value.trim()) return;
 
       isLoading.value = true;
       try {
-        const response = await fetch(`${apiHost}/api/proofread/text`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            text_input: textInput.value,
-            language: selectedLanguage.value,
-          }),
-        });
-
-        const data = await response.json();
+        const data = await api.proofreadText(selectedScenario.value.id);
 
         if (data.status === "PROOF-OK") {
           results.value = data.response;
+          resultSource.value = selectedScenario.value.source;
           showToast("Text proofread successfully!");
         } else {
           throw new Error(data.message || "Failed to proofread text");
@@ -528,21 +534,13 @@ export default {
       if (!selectedFile.value) return;
 
       isLoading.value = true;
-      const formData = new FormData();
-      formData.append("document", selectedFile.value);
-      formData.append("language", selectedLanguage.value);
-
       try {
-        const response = await fetch(`${apiHost}/api/proofread/document`, {
-          method: "POST",
-          body: formData,
-        });
-
-        const data = await response.json();
+        const data = await api.proofreadDocument(selectedScenario.value.id);
 
         if (data.status === "PROOF-OK") {
           // Flatten the results from document response
           results.value = data.response.flatMap((item) => item.result || []);
+          resultSource.value = selectedScenario.value.source;
           showToast("Document proofread successfully!");
         } else {
           throw new Error(data.message || "Failed to proofread document");
@@ -555,27 +553,26 @@ export default {
       }
     };
 
-    const handleFileSelect = (event) => {
-      const file = event.target.files[0];
-      if (file) {
-        selectedFile.value = file;
+    // Replaces the original XLSX-on-Cloudinary export: same columns, built locally.
+    const downloadReport = () => {
+      const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["Original", "Corrected", "Summary", "Annotations"]];
+      for (const res of results.value) {
+        const annotations = res.annotation_list
+          .map(
+            (a) =>
+              `Original: ${a.original_text} | Corrected: ${a.corrected_text} | Comment: ${a.comments}`
+          )
+          .join("\n");
+        rows.push([res.original_text, res.edited_text, res.condensed_summary, annotations]);
       }
-    };
-
-    const handleFileDrop = (event) => {
-      isDragging.value = false;
-      const file = event.dataTransfer.files[0];
-      if (file) {
-        selectedFile.value = file;
-      }
-    };
-
-    const formatFileSize = (bytes) => {
-      if (bytes === 0) return "0 Bytes";
-      const k = 1024;
-      const sizes = ["Bytes", "KB", "MB", "GB"];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+      const csv = "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "proofreading-report.csv";
+      link.click();
+      URL.revokeObjectURL(url);
     };
 
     const toggleDetails = (index) => {
@@ -592,42 +589,24 @@ export default {
       }
     };
 
-    // Lifecycle
-    onMounted(() => {
-      // Add drag event listeners
-      document.addEventListener("dragenter", (e) => {
-        e.preventDefault();
-        isDragging.value = true;
-      });
-
-      document.addEventListener("dragleave", (e) => {
-        if (!e.relatedTarget) {
-          isDragging.value = false;
-        }
-      });
-
-      document.addEventListener("drop", (e) => {
-        e.preventDefault();
-        isDragging.value = false;
-      });
-    });
-
     return {
       activeMode,
       selectedLanguage,
       textInput,
       selectedFile,
+      selectedScenario,
+      resultSource,
+      scenarios,
       isLoading,
-      isDragging,
       results,
       showDetails,
       toast,
       modes,
+      selectScenario,
+      resetDemo,
       proofreadText,
       proofreadDocument,
-      handleFileSelect,
-      handleFileDrop,
-      formatFileSize,
+      downloadReport,
       toggleDetails,
       copyToClipboard,
     };
