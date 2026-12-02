@@ -1,0 +1,4 @@
+.env
+.env.*
+# local leftovers of the removed backend (contains .env)
+ai-proofreading/
