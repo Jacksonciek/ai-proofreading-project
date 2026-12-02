@@ -10,6 +10,7 @@
 | Backend | Python Flask: `POST /api/proofread/text`, `POST /api/proofread/document` | Dihapus. Diganti mock API di `ai-proofreading-ui/src/api/proofread.js` |
 | AI | LangChain + OpenAI GPT-4.1 (proofreading + OCR PDF via vision) | Hasil koreksi statis di `data/demo-scenarios.json` |
 | Export | XLSX di-upload ke Cloudinary | CSV dibuat langsung di browser |
+| Bahasa UI | Inggris | Inggris |
 | Input | Teks bebas, upload PDF | Pilih 6 contoh teks (EN/ID) atau 3 dokumen contoh |
 
 ## Yang disimulasikan
@@ -27,11 +28,21 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil statis di ai-proofreading-ui/dist
 ```
 
-## Deploy ke Vercel
-1. Push branch `static-demo` ke GitHub.
-2. Di Vercel: **Add New → Project**, import repo ini, pilih branch `static-demo` sebagai Production Branch (Settings → Git).
-3. Biarkan Root Directory di root repo. `vercel.json` sudah mengatur install, build, dan output (`ai-proofreading-ui/dist`).
-4. Tidak perlu environment variable apa pun.
+## Deploy ke Netlify
+Live: https://ai-proofreading-jacksonciek.netlify.app
+
+`netlify.toml` sudah mengatur semuanya (base `ai-proofreading-ui`, build `npm run build`, publish `dist`). Tidak perlu environment variable.
+- **Lewat Git:** Netlify → Add new site → Import from Git → pilih repo ini, branch `master`.
+- **Manual:** `cd ai-proofreading-ui && npm run build`, lalu drag folder `dist` ke Netlify.
+
+## Panduan dan flow demo
+- Setiap kali halaman dibuka, muncul guided tour 10 langkah yang menjalankan alur utama secara otomatis (bisa Back/Skip, tombol panah, Esc).
+- Badge "Demo mode" ada di kiri bawah.
+- Flow lengkap untuk presentasi dan deskripsi portfolio: [FLOW_AI_Proofreading.md](FLOW_AI_Proofreading.md).
+
+## Branch
+- `before-demo`: kode asli sebelum diubah jadi demo (Flask + OpenAI).
+- `master` / `static-demo`: versi demo statis terbaru.
 
 ## Mengedit data demo
 Semua skenario ada di `ai-proofreading-ui/data/demo-scenarios.json`. Setiap skenario punya:
