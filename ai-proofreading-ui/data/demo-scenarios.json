@@ -6,18 +6,40 @@
       "language": "english",
       "label": "Rainy day sale",
       "input": "she dont like going to the store because it was far and raining outside. so she stayed but then her friend called and told her that there was a sale. so she go anyway with no umbrella and got very wet but happy.",
-      "source": { "label": "tests/grammar_linter_test.py (versi asli), paragraf #1" },
+      "source": {
+        "label": "tests/grammar_linter_test.py (versi asli), paragraf #1"
+      },
       "output": [
         {
           "original_text": "she dont like going to the store because it was far and raining outside. so she stayed but then her friend called and told her that there was a sale. so she go anyway with no umbrella and got very wet but happy.",
           "edited_text": "She didn't like going to the store because it was far and raining outside. So she stayed, but then her friend called and told her that there was a sale. So she went anyway with no umbrella and got very wet but happy.",
           "condensed_summary": "A woman avoided the store in the rain but went anyway after hearing about a sale.",
           "annotation_list": [
-            { "original_text": "she", "corrected_text": "She", "comments": "The first word of a sentence must be capitalized." },
-            { "original_text": "dont", "corrected_text": "didn't", "comments": "Missing apostrophe, and the verb should be in the past tense to match the rest of the paragraph." },
-            { "original_text": "so", "corrected_text": "So", "comments": "The first word of a sentence must be capitalized." },
-            { "original_text": "stayed", "corrected_text": "stayed,", "comments": "A comma is needed before the coordinating conjunction \"but\" joining two clauses." },
-            { "original_text": "go", "corrected_text": "went", "comments": "Incorrect verb tense; the story is told in the past tense." }
+            {
+              "original_text": "she",
+              "corrected_text": "She",
+              "comments": "The first word of a sentence must be capitalized."
+            },
+            {
+              "original_text": "dont",
+              "corrected_text": "didn't",
+              "comments": "Missing apostrophe, and the verb should be in the past tense to match the rest of the paragraph."
+            },
+            {
+              "original_text": "so",
+              "corrected_text": "So",
+              "comments": "The first word of a sentence must be capitalized."
+            },
+            {
+              "original_text": "stayed",
+              "corrected_text": "stayed,",
+              "comments": "A comma is needed before the coordinating conjunction \"but\" joining two clauses."
+            },
+            {
+              "original_text": "go",
+              "corrected_text": "went",
+              "comments": "Incorrect verb tense; the story is told in the past tense."
+            }
           ]
         }
       ]
@@ -28,20 +50,50 @@
       "language": "english",
       "label": "Pizza lover",
       "input": "my favorite food is pizza and i eat it all the time. sometime i put pineapples and sometime not. but its good either way you should try pizza.",
-      "source": { "label": "tests/grammar_linter_test.py (versi asli), paragraf #7" },
+      "source": {
+        "label": "tests/grammar_linter_test.py (versi asli), paragraf #7"
+      },
       "output": [
         {
           "original_text": "my favorite food is pizza and i eat it all the time. sometime i put pineapples and sometime not. but its good either way you should try pizza.",
           "edited_text": "My favorite food is pizza, and I eat it all the time. Sometimes I put pineapple on it, and sometimes not. But it's good either way; you should try pizza.",
           "condensed_summary": "The writer loves pizza, with or without pineapple.",
           "annotation_list": [
-            { "original_text": "my", "corrected_text": "My", "comments": "The first word of a sentence must be capitalized." },
-            { "original_text": "pizza and", "corrected_text": "pizza, and", "comments": "A comma is needed before \"and\" joining two independent clauses." },
-            { "original_text": "i", "corrected_text": "I", "comments": "The pronoun \"I\" is always capitalized." },
-            { "original_text": "sometime i put pineapples", "corrected_text": "Sometimes I put pineapple on it,", "comments": "\"Sometimes\" is the correct adverb, \"I\" must be capitalized, and \"on it\" is missing for clarity." },
-            { "original_text": "sometime not", "corrected_text": "sometimes not", "comments": "\"Sometimes\" is the correct adverb meaning \"on some occasions\"." },
-            { "original_text": "but its", "corrected_text": "But it's", "comments": "Capitalize the first word of the sentence; \"it's\" (it is) needs an apostrophe." },
-            { "original_text": "", "corrected_text": ";", "comments": "Missing punctuation between two independent clauses (\"either way\" / \"you should\")." }
+            {
+              "original_text": "my",
+              "corrected_text": "My",
+              "comments": "The first word of a sentence must be capitalized."
+            },
+            {
+              "original_text": "pizza and",
+              "corrected_text": "pizza, and",
+              "comments": "A comma is needed before \"and\" joining two independent clauses."
+            },
+            {
+              "original_text": "i",
+              "corrected_text": "I",
+              "comments": "The pronoun \"I\" is always capitalized."
+            },
+            {
+              "original_text": "sometime i put pineapples",
+              "corrected_text": "Sometimes I put pineapple on it,",
+              "comments": "\"Sometimes\" is the correct adverb, \"I\" must be capitalized, and \"on it\" is missing for clarity."
+            },
+            {
+              "original_text": "sometime not",
+              "corrected_text": "sometimes not",
+              "comments": "\"Sometimes\" is the correct adverb meaning \"on some occasions\"."
+            },
+            {
+              "original_text": "but its",
+              "corrected_text": "But it's",
+              "comments": "Capitalize the first word of the sentence; \"it's\" (it is) needs an apostrophe."
+            },
+            {
+              "original_text": "",
+              "corrected_text": ";",
+              "comments": "Missing punctuation between two independent clauses (\"either way\" / \"you should\")."
+            }
           ]
         }
       ]
@@ -52,19 +104,45 @@
       "language": "english",
       "label": "Closed shop",
       "input": "yesterday went i to the shop and saw many peoples buying stuffs. but the line was long so i leaved. then i came back but it was closed already.",
-      "source": { "label": "tests/grammar_linter_test.py (versi asli), paragraf #8" },
+      "source": {
+        "label": "tests/grammar_linter_test.py (versi asli), paragraf #8"
+      },
       "output": [
         {
           "original_text": "yesterday went i to the shop and saw many peoples buying stuffs. but the line was long so i leaved. then i came back but it was closed already.",
           "edited_text": "Yesterday, I went to the shop and saw many people buying stuff. But the line was long, so I left. Then I came back, but it was already closed.",
           "condensed_summary": "The writer left a long line and returned to find the shop closed.",
           "annotation_list": [
-            { "original_text": "yesterday went i", "corrected_text": "Yesterday, I went", "comments": "Incorrect word order; the subject comes before the verb. Capitalize the first word and \"I\"." },
-            { "original_text": "peoples", "corrected_text": "people", "comments": "\"People\" is already plural." },
-            { "original_text": "stuffs", "corrected_text": "stuff", "comments": "\"Stuff\" is an uncountable noun." },
-            { "original_text": "but the line was long so i leaved", "corrected_text": "But the line was long, so I left", "comments": "Capitalize the sentence start and \"I\", add a comma before \"so\", and \"left\" is the past tense of \"leave\"." },
-            { "original_text": "then i came back but", "corrected_text": "Then I came back, but", "comments": "Capitalize the sentence start and \"I\"; add a comma before \"but\"." },
-            { "original_text": "closed already", "corrected_text": "already closed", "comments": "Natural word order places \"already\" before the participle." }
+            {
+              "original_text": "yesterday went i",
+              "corrected_text": "Yesterday, I went",
+              "comments": "Incorrect word order; the subject comes before the verb. Capitalize the first word and \"I\"."
+            },
+            {
+              "original_text": "peoples",
+              "corrected_text": "people",
+              "comments": "\"People\" is already plural."
+            },
+            {
+              "original_text": "stuffs",
+              "corrected_text": "stuff",
+              "comments": "\"Stuff\" is an uncountable noun."
+            },
+            {
+              "original_text": "but the line was long so i leaved",
+              "corrected_text": "But the line was long, so I left",
+              "comments": "Capitalize the sentence start and \"I\", add a comma before \"so\", and \"left\" is the past tense of \"leave\"."
+            },
+            {
+              "original_text": "then i came back but",
+              "corrected_text": "Then I came back, but",
+              "comments": "Capitalize the sentence start and \"I\"; add a comma before \"but\"."
+            },
+            {
+              "original_text": "closed already",
+              "corrected_text": "already closed",
+              "comments": "Natural word order places \"already\" before the participle."
+            }
           ]
         }
       ]
@@ -75,20 +153,50 @@
       "language": "indonesian",
       "label": "Rapat kantor",
       "input": "kemarin saya pergi kantor untuk rapat tapi ternyata rapat nya di batalkan. Saya merasa kesal karena sudah datang jauh jauh dari rumah",
-      "source": { "label": "Contoh fiktif untuk demo" },
+      "source": {
+        "label": "Contoh fiktif untuk demo"
+      },
       "output": [
         {
           "original_text": "kemarin saya pergi kantor untuk rapat tapi ternyata rapat nya di batalkan. Saya merasa kesal karena sudah datang jauh jauh dari rumah",
           "edited_text": "Kemarin saya pergi ke kantor untuk rapat, tetapi ternyata rapatnya dibatalkan. Saya merasa kesal karena sudah datang jauh-jauh dari rumah.",
           "condensed_summary": "Penulis kesal karena rapat dibatalkan setelah datang dari jauh.",
           "annotation_list": [
-            { "original_text": "kemarin", "corrected_text": "Kemarin", "comments": "Huruf pertama di awal kalimat harus kapital." },
-            { "original_text": "", "corrected_text": "ke", "comments": "Kata depan \"ke\" hilang sebelum \"kantor\"." },
-            { "original_text": "rapat tapi", "corrected_text": "rapat, tetapi", "comments": "Koma diperlukan sebelum konjungsi pertentangan; \"tetapi\" adalah bentuk baku." },
-            { "original_text": "rapat nya", "corrected_text": "rapatnya", "comments": "Partikel \"-nya\" ditulis serangkai dengan kata sebelumnya." },
-            { "original_text": "di batalkan", "corrected_text": "dibatalkan", "comments": "Awalan \"di-\" pada kata kerja pasif ditulis serangkai." },
-            { "original_text": "jauh jauh", "corrected_text": "jauh-jauh", "comments": "Kata ulang ditulis dengan tanda hubung." },
-            { "original_text": "", "corrected_text": ".", "comments": "Tanda titik hilang di akhir kalimat." }
+            {
+              "original_text": "kemarin",
+              "corrected_text": "Kemarin",
+              "comments": "Huruf pertama di awal kalimat harus kapital."
+            },
+            {
+              "original_text": "",
+              "corrected_text": "ke",
+              "comments": "Kata depan \"ke\" hilang sebelum \"kantor\"."
+            },
+            {
+              "original_text": "rapat tapi",
+              "corrected_text": "rapat, tetapi",
+              "comments": "Koma diperlukan sebelum konjungsi pertentangan; \"tetapi\" adalah bentuk baku."
+            },
+            {
+              "original_text": "rapat nya",
+              "corrected_text": "rapatnya",
+              "comments": "Partikel \"-nya\" ditulis serangkai dengan kata sebelumnya."
+            },
+            {
+              "original_text": "di batalkan",
+              "corrected_text": "dibatalkan",
+              "comments": "Awalan \"di-\" pada kata kerja pasif ditulis serangkai."
+            },
+            {
+              "original_text": "jauh jauh",
+              "corrected_text": "jauh-jauh",
+              "comments": "Kata ulang ditulis dengan tanda hubung."
+            },
+            {
+              "original_text": "",
+              "corrected_text": ".",
+              "comments": "Tanda titik hilang di akhir kalimat."
+            }
           ]
         }
       ]
@@ -99,20 +207,89 @@
       "language": "indonesian",
       "label": "Toko kue Bu Sari",
       "input": "Toko kue bu sari yang berada di jalan melati selalu ramai pembeli nya datang dari berbagai kota. mereka suka kue lapis nya karena rasanya enak dan harga nya murah",
-      "source": { "label": "Contoh fiktif untuk demo" },
+      "source": {
+        "label": "Contoh fiktif untuk demo"
+      },
       "output": [
         {
           "original_text": "Toko kue bu sari yang berada di jalan melati selalu ramai pembeli nya datang dari berbagai kota. mereka suka kue lapis nya karena rasanya enak dan harga nya murah",
           "edited_text": "Toko kue Bu Sari yang berada di Jalan Melati selalu ramai. Pembelinya datang dari berbagai kota. Mereka suka kue lapisnya karena rasanya enak dan harganya murah.",
           "condensed_summary": "Toko kue Bu Sari ramai pembeli dari berbagai kota karena kue lapisnya enak dan murah.",
           "annotation_list": [
-            { "original_text": "bu sari", "corrected_text": "Bu Sari", "comments": "Sapaan dan nama orang ditulis dengan huruf kapital." },
-            { "original_text": "jalan melati", "corrected_text": "Jalan Melati", "comments": "Nama jalan (nama geografi) ditulis dengan huruf kapital." },
-            { "original_text": "ramai pembeli nya", "corrected_text": "ramai. Pembelinya", "comments": "Kalimat terlalu panjang dan perlu dipisah dengan titik; \"-nya\" ditulis serangkai." },
-            { "original_text": "mereka", "corrected_text": "Mereka", "comments": "Huruf pertama di awal kalimat harus kapital." },
-            { "original_text": "lapis nya", "corrected_text": "lapisnya", "comments": "Partikel \"-nya\" ditulis serangkai dengan kata sebelumnya." },
-            { "original_text": "harga nya", "corrected_text": "harganya", "comments": "Partikel \"-nya\" ditulis serangkai dengan kata sebelumnya." },
-            { "original_text": "", "corrected_text": ".", "comments": "Tanda titik hilang di akhir kalimat." }
+            {
+              "original_text": "bu sari",
+              "corrected_text": "Bu Sari",
+              "comments": "Sapaan dan nama orang ditulis dengan huruf kapital."
+            },
+            {
+              "original_text": "jalan melati",
+              "corrected_text": "Jalan Melati",
+              "comments": "Nama jalan (nama geografi) ditulis dengan huruf kapital."
+            },
+            {
+              "original_text": "ramai pembeli nya",
+              "corrected_text": "ramai. Pembelinya",
+              "comments": "Kalimat terlalu panjang dan perlu dipisah dengan titik; \"-nya\" ditulis serangkai."
+            },
+            {
+              "original_text": "mereka",
+              "corrected_text": "Mereka",
+              "comments": "Huruf pertama di awal kalimat harus kapital."
+            },
+            {
+              "original_text": "lapis nya",
+              "corrected_text": "lapisnya",
+              "comments": "Partikel \"-nya\" ditulis serangkai dengan kata sebelumnya."
+            },
+            {
+              "original_text": "harga nya",
+              "corrected_text": "harganya",
+              "comments": "Partikel \"-nya\" ditulis serangkai dengan kata sebelumnya."
+            },
+            {
+              "original_text": "",
+              "corrected_text": ".",
+              "comments": "Tanda titik hilang di akhir kalimat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-3",
+      "mode": "text",
+      "language": "indonesian",
+      "label": "Stok barang habis",
+      "input": "Saya kemarin pergi ke toko, terus dia bilang kalo barang yang saya mau itu udah nggak ada stok lagi jadi saya bingung mau beli apa akhirnya saya pulang aja padahal udah jauh-jauh datang naik angkot juga panas banget dan lama banget nunggunya sampe cape.",
+      "source": {
+        "label": "Postman collection versi asli, request \"Proofread Text\""
+      },
+      "output": [
+        {
+          "original_text": "Saya kemarin pergi ke toko, terus dia bilang kalo barang yang saya mau itu udah nggak ada stok lagi jadi saya bingung mau beli apa akhirnya saya pulang aja padahal udah jauh-jauh datang naik angkot juga panas banget dan lama banget nunggunya sampe cape.",
+          "edited_text": "Kemarin saya pergi ke toko, lalu dia mengatakan bahwa barang yang saya inginkan sudah tidak ada stoknya. Saya bingung mau membeli apa, akhirnya saya pulang saja, padahal sudah jauh-jauh datang naik angkot. Cuacanya juga sangat panas, dan saya lama sekali menunggu sampai capek.",
+          "condensed_summary": "Penulis pulang dengan tangan kosong karena barang yang dicari habis setelah perjalanan jauh.",
+          "annotation_list": [
+            {
+              "original_text": "Saya kemarin",
+              "corrected_text": "Kemarin saya",
+              "comments": "Keterangan waktu lebih lazim di awal kalimat."
+            },
+            {
+              "original_text": "terus dia bilang kalo barang yang saya mau itu udah nggak ada stok lagi",
+              "corrected_text": "lalu dia mengatakan bahwa barang yang saya inginkan sudah tidak ada stoknya",
+              "comments": "Ragam cakapan diganti bentuk baku; \"kalo\" diganti konjungsi \"bahwa\"."
+            },
+            {
+              "original_text": "jadi saya bingung mau beli apa akhirnya saya pulang aja padahal udah",
+              "corrected_text": ". Saya bingung mau membeli apa, akhirnya saya pulang saja, padahal sudah",
+              "comments": "Kalimat terlalu panjang dipecah dengan titik dan koma; bentuk baku."
+            },
+            {
+              "original_text": "juga panas banget dan lama banget nunggunya sampe cape",
+              "corrected_text": ". Cuacanya juga sangat panas, dan saya lama sekali menunggu sampai capek",
+              "comments": "Subjek \"Cuacanya\" ditambahkan agar jelas; bentuk baku \"sangat\", \"menunggu\", \"sampai\", \"capek\"."
+            }
           ]
         }
       ]
@@ -123,17 +300,37 @@
       "language": "english",
       "label": "meeting-notes-en.pdf",
       "input": "samples/meeting-notes-en.pdf",
-      "source": { "label": "meeting-notes-en.pdf, halaman 1 (contoh fiktif)", "pdf": "samples/meeting-notes-en.pdf", "page": 1 },
+      "source": {
+        "label": "meeting-notes-en.pdf, halaman 1 (contoh fiktif)",
+        "pdf": "samples/meeting-notes-en.pdf",
+        "page": 1
+      },
       "output": [
         {
           "original_text": "the team meet on monday to discuss the Project Nimbus timeline. the first draft it don't have good structure because we was typing fast and forgets the punctuation",
           "edited_text": "The team met on Monday to discuss the Project Nimbus timeline. The first draft doesn't have a good structure because we were typing fast and forgot the punctuation.",
           "condensed_summary": "The team met to review the Project Nimbus timeline and noted the first draft was rushed.",
           "annotation_list": [
-            { "original_text": "the team meet on monday", "corrected_text": "The team met on Monday", "comments": "Capitalize the sentence start and the day name; use the past tense \"met\"." },
-            { "original_text": "the first draft it don't have good", "corrected_text": "The first draft doesn't have a good", "comments": "Remove the redundant subject \"it\", fix subject-verb agreement, and add the missing article \"a\"." },
-            { "original_text": "we was", "corrected_text": "we were", "comments": "Subject-verb agreement: \"we\" takes \"were\"." },
-            { "original_text": "forgets the punctuation", "corrected_text": "forgot the punctuation.", "comments": "Keep the past tense consistent and add the missing final period." }
+            {
+              "original_text": "the team meet on monday",
+              "corrected_text": "The team met on Monday",
+              "comments": "Capitalize the sentence start and the day name; use the past tense \"met\"."
+            },
+            {
+              "original_text": "the first draft it don't have good",
+              "corrected_text": "The first draft doesn't have a good",
+              "comments": "Remove the redundant subject \"it\", fix subject-verb agreement, and add the missing article \"a\"."
+            },
+            {
+              "original_text": "we was",
+              "corrected_text": "we were",
+              "comments": "Subject-verb agreement: \"we\" takes \"were\"."
+            },
+            {
+              "original_text": "forgets the punctuation",
+              "corrected_text": "forgot the punctuation.",
+              "comments": "Keep the past tense consistent and add the missing final period."
+            }
           ]
         },
         {
@@ -141,10 +338,26 @@
           "edited_text": "The build server was not working, so Rina tried to fix it, but she pressed the wrong button. Then the dashboard went black, and now nobody knows what to do.",
           "condensed_summary": "Rina's attempt to fix the build server made the dashboard go black.",
           "annotation_list": [
-            { "original_text": "the build server not working so", "corrected_text": "The build server was not working, so", "comments": "Capitalize the sentence start, insert the missing verb \"was\", and add a comma before \"so\"." },
-            { "original_text": "try to fix it but she press", "corrected_text": "tried to fix it, but she pressed", "comments": "Use the past tense and add a comma before \"but\"." },
-            { "original_text": "then the dashboard go black and", "corrected_text": "Then the dashboard went black, and", "comments": "Capitalize the sentence start, use the past tense, and add a comma before \"and\"." },
-            { "original_text": "nobody know", "corrected_text": "nobody knows", "comments": "Subject-verb agreement: \"nobody\" is singular." }
+            {
+              "original_text": "the build server not working so",
+              "corrected_text": "The build server was not working, so",
+              "comments": "Capitalize the sentence start, insert the missing verb \"was\", and add a comma before \"so\"."
+            },
+            {
+              "original_text": "try to fix it but she press",
+              "corrected_text": "tried to fix it, but she pressed",
+              "comments": "Use the past tense and add a comma before \"but\"."
+            },
+            {
+              "original_text": "then the dashboard go black and",
+              "corrected_text": "Then the dashboard went black, and",
+              "comments": "Capitalize the sentence start, use the past tense, and add a comma before \"and\"."
+            },
+            {
+              "original_text": "nobody know",
+              "corrected_text": "nobody knows",
+              "comments": "Subject-verb agreement: \"nobody\" is singular."
+            }
           ]
         },
         {
@@ -152,9 +365,21 @@
           "edited_text": "Dimas forgot to send the report, and the manager was angry. He said he would finish it later, but she said the deadline was Friday.",
           "condensed_summary": "Dimas missed sending the report and the manager insisted on the Friday deadline.",
           "annotation_list": [
-            { "original_text": "forget to send the report and", "corrected_text": "forgot to send the report, and", "comments": "Use the past tense and add a comma before \"and\" joining two clauses." },
-            { "original_text": "he said he will", "corrected_text": "He said he would", "comments": "Capitalize the sentence start; reported speech shifts \"will\" to \"would\"." },
-            { "original_text": "later but she say the deadline is friday", "corrected_text": "later, but she said the deadline was Friday", "comments": "Add a comma before \"but\", keep the past tense, and capitalize the day name." }
+            {
+              "original_text": "forget to send the report and",
+              "corrected_text": "forgot to send the report, and",
+              "comments": "Use the past tense and add a comma before \"and\" joining two clauses."
+            },
+            {
+              "original_text": "he said he will",
+              "corrected_text": "He said he would",
+              "comments": "Capitalize the sentence start; reported speech shifts \"will\" to \"would\"."
+            },
+            {
+              "original_text": "later but she say the deadline is friday",
+              "corrected_text": "later, but she said the deadline was Friday",
+              "comments": "Add a comma before \"but\", keep the past tense, and capitalize the day name."
+            }
           ]
         }
       ]
@@ -165,15 +390,27 @@
       "language": "indonesian",
       "label": "surat-izin-id.pdf",
       "input": "samples/surat-izin-id.pdf",
-      "source": { "label": "surat-izin-id.pdf, halaman 1 (contoh fiktif)", "pdf": "samples/surat-izin-id.pdf", "page": 1 },
+      "source": {
+        "label": "surat-izin-id.pdf, halaman 1 (contoh fiktif)",
+        "pdf": "samples/surat-izin-id.pdf",
+        "page": 1
+      },
       "output": [
         {
           "original_text": "Dengan hormat, saya yang bertanda tangan di bawah ini Andi Pratama dari divisi keuangan ingin mengajukan izin tidak masuk kerja pada hari senin tanggal 7 desember 2026",
           "edited_text": "Dengan hormat, saya yang bertanda tangan di bawah ini, Andi Pratama dari Divisi Keuangan, ingin mengajukan izin tidak masuk kerja pada hari Senin, tanggal 7 Desember 2026.",
           "condensed_summary": "Andi Pratama mengajukan izin tidak masuk kerja pada 7 Desember 2026.",
           "annotation_list": [
-            { "original_text": "ini Andi Pratama dari divisi keuangan ingin", "corrected_text": "ini, Andi Pratama dari Divisi Keuangan, ingin", "comments": "Keterangan aposisi diapit koma; nama divisi sebagai nama lembaga ditulis kapital." },
-            { "original_text": "senin tanggal 7 desember 2026", "corrected_text": "Senin, tanggal 7 Desember 2026.", "comments": "Nama hari dan bulan ditulis kapital, koma sebelum tanggal, dan titik di akhir kalimat." }
+            {
+              "original_text": "ini Andi Pratama dari divisi keuangan ingin",
+              "corrected_text": "ini, Andi Pratama dari Divisi Keuangan, ingin",
+              "comments": "Keterangan aposisi diapit koma; nama divisi sebagai nama lembaga ditulis kapital."
+            },
+            {
+              "original_text": "senin tanggal 7 desember 2026",
+              "corrected_text": "Senin, tanggal 7 Desember 2026.",
+              "comments": "Nama hari dan bulan ditulis kapital, koma sebelum tanggal, dan titik di akhir kalimat."
+            }
           ]
         },
         {
@@ -181,10 +418,26 @@
           "edited_text": "Hal ini disebabkan saya harus mengantar ibu saya ke rumah sakit untuk pemeriksaan rutin. Pekerjaan saya sudah saya serahkan kepada rekan saya, Dewi.",
           "condensed_summary": "Alasan izin adalah mengantar ibu ke rumah sakit; pekerjaan diserahkan kepada Dewi.",
           "annotation_list": [
-            { "original_text": "di sebabkan karena", "corrected_text": "disebabkan", "comments": "Awalan \"di-\" ditulis serangkai; \"disebabkan karena\" bersifat redundan." },
-            { "original_text": "kerumah", "corrected_text": "ke rumah", "comments": "Kata depan \"ke\" ditulis terpisah dari kata yang mengikutinya." },
-            { "original_text": "pekerjaan", "corrected_text": "Pekerjaan", "comments": "Huruf pertama di awal kalimat harus kapital." },
-            { "original_text": "ke rekan saya Dewi", "corrected_text": "kepada rekan saya, Dewi.", "comments": "\"Kepada\" dipakai untuk orang; koma sebelum aposisi nama dan titik di akhir kalimat." }
+            {
+              "original_text": "di sebabkan karena",
+              "corrected_text": "disebabkan",
+              "comments": "Awalan \"di-\" ditulis serangkai; \"disebabkan karena\" bersifat redundan."
+            },
+            {
+              "original_text": "kerumah",
+              "corrected_text": "ke rumah",
+              "comments": "Kata depan \"ke\" ditulis terpisah dari kata yang mengikutinya."
+            },
+            {
+              "original_text": "pekerjaan",
+              "corrected_text": "Pekerjaan",
+              "comments": "Huruf pertama di awal kalimat harus kapital."
+            },
+            {
+              "original_text": "ke rekan saya Dewi",
+              "corrected_text": "kepada rekan saya, Dewi.",
+              "comments": "\"Kepada\" dipakai untuk orang; koma sebelum aposisi nama dan titik di akhir kalimat."
+            }
           ]
         },
         {
@@ -192,10 +445,213 @@
           "edited_text": "Demikian surat ini saya buat. Atas perhatiannya, saya ucapkan terima kasih.",
           "condensed_summary": "Penutup surat dan ucapan terima kasih.",
           "annotation_list": [
-            { "original_text": "buat, atas", "corrected_text": "buat. Atas", "comments": "Dua kalimat terpisah; gunakan titik dan huruf kapital." },
-            { "original_text": "perhatian nya", "corrected_text": "perhatiannya,", "comments": "Partikel \"-nya\" ditulis serangkai; koma setelah keterangan di awal kalimat." },
-            { "original_text": "", "corrected_text": ".", "comments": "Tanda titik hilang di akhir kalimat." }
+            {
+              "original_text": "buat, atas",
+              "corrected_text": "buat. Atas",
+              "comments": "Dua kalimat terpisah; gunakan titik dan huruf kapital."
+            },
+            {
+              "original_text": "perhatian nya",
+              "corrected_text": "perhatiannya,",
+              "comments": "Partikel \"-nya\" ditulis serangkai; koma setelah keterangan di awal kalimat."
+            },
+            {
+              "original_text": "",
+              "corrected_text": ".",
+              "comments": "Tanda titik hilang di akhir kalimat."
+            }
           ]
+        }
+      ]
+    },
+    {
+      "id": "doc-id-2",
+      "mode": "document",
+      "language": "indonesian",
+      "label": "Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf",
+      "input": "samples/Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf",
+      "source": {
+        "label": "Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf (data uji versi asli)",
+        "pdf": "samples/Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf",
+        "page": 1
+      },
+      "output": [
+        {
+          "original_text": "Saya kemaren itu pergi ke kantor buat ngambil dokumen yang katanya udah siap, tapi sampe disana malah petugasnya bilang belum selesai dan saya disuruh balik lagi besok padahal saya udah minta hari sebelumnya biar bisa langsung diambil tapi tetep aja belum kelar jadi saya kesel banget dan akhirnya saya tinggalin aja dokumennya karena saya udah telat ke tempat lain. Trus waktu pulang juga macet banget sampe saya duduk aja di angkot hampir satu jam gara-gara ada kecelakaan di depan yang bikin jalanan ditutup. Saya juga lupa bawa payung jadi pas hujan deres saya kehujanan dan sampe rumah basah kuyup dan malah dimarahin mama karena sepatu juga kotor banget.",
+          "edited_text": "Kemarin saya pergi ke kantor untuk mengambil dokumen yang katanya sudah siap. Akan tetapi, sesampainya di sana, petugasnya malah mengatakan bahwa dokumen itu belum selesai, dan saya disuruh kembali lagi besok. Padahal, saya sudah memintanya sejak hari sebelumnya agar dokumen bisa langsung diambil, tetapi tetap saja belum selesai. Saya sangat kesal dan akhirnya meninggalkan dokumen itu karena saya sudah terlambat ke tempat lain. Lalu, saat pulang, jalanan sangat macet sehingga saya duduk di angkot hampir satu jam karena ada kecelakaan di depan yang membuat jalan ditutup. Saya juga lupa membawa payung sehingga saat hujan deras saya kehujanan, sampai di rumah basah kuyup, dan malah dimarahi Mama karena sepatu saya juga sangat kotor.",
+          "condensed_summary": "Penulis gagal mengambil dokumen di kantor, terjebak macet, lalu kehujanan dalam perjalanan pulang.",
+          "annotation_list": [
+            {
+              "original_text": "Saya kemaren itu pergi ke kantor buat ngambil",
+              "corrected_text": "Kemarin saya pergi ke kantor untuk mengambil",
+              "comments": "Bentuk baku \"kemarin\", \"untuk\", dan \"mengambil\"; kata \"itu\" tidak diperlukan."
+            },
+            {
+              "original_text": "udah siap, tapi sampe disana malah petugasnya bilang",
+              "corrected_text": "sudah siap. Akan tetapi, sesampainya di sana, petugasnya malah mengatakan bahwa dokumen itu",
+              "comments": "Kalimat terlalu panjang dipecah dengan titik; \"di sana\" ditulis terpisah; ragam cakapan diganti bentuk baku."
+            },
+            {
+              "original_text": "balik lagi besok padahal saya udah minta",
+              "corrected_text": "kembali lagi besok. Padahal, saya sudah memintanya sejak",
+              "comments": "Kalimat dipisah, koma setelah konjungsi antarkalimat \"Padahal\", dan bentuk baku."
+            },
+            {
+              "original_text": "biar bisa langsung diambil tapi tetep aja belum kelar jadi saya kesel banget dan akhirnya saya tinggalin aja dokumennya karena saya udah telat",
+              "corrected_text": "agar dokumen bisa langsung diambil, tetapi tetap saja belum selesai. Saya sangat kesal dan akhirnya meninggalkan dokumen itu karena saya sudah terlambat",
+              "comments": "Kalimat beruntun dipecah; \"agar\", \"tetapi\", \"selesai\", \"sangat kesal\", \"meninggalkan\", dan \"terlambat\" adalah bentuk baku."
+            },
+            {
+              "original_text": "Trus waktu pulang juga macet banget sampe saya duduk aja",
+              "corrected_text": "Lalu, saat pulang, jalanan sangat macet sehingga saya duduk",
+              "comments": "\"Trus\" tidak baku; subjek \"jalanan\" ditambahkan agar jelas; \"sehingga\" menyatakan akibat."
+            },
+            {
+              "original_text": "gara-gara ada kecelakaan di depan yang bikin jalanan ditutup",
+              "corrected_text": "karena ada kecelakaan di depan yang membuat jalan ditutup",
+              "comments": "\"Gara-gara\" dan \"bikin\" adalah ragam cakapan."
+            },
+            {
+              "original_text": "lupa bawa payung jadi pas hujan deres",
+              "corrected_text": "lupa membawa payung sehingga saat hujan deras",
+              "comments": "Kata kerja berimbuhan baku, \"deras\" ejaan yang benar."
+            },
+            {
+              "original_text": "dan sampe rumah basah kuyup dan malah dimarahin mama karena sepatu juga kotor banget",
+              "corrected_text": ", sampai di rumah basah kuyup, dan malah dimarahi Mama karena sepatu saya juga sangat kotor",
+              "comments": "Rincian dipisah koma; \"dimarahi\" bentuk baku; \"Mama\" sebagai sapaan ditulis kapital; \"sangat kotor\" bentuk baku."
+            }
+          ],
+          "page": 1
+        },
+        {
+          "original_text": "Temen saya ngajak ketemuan di cafe yang katanya enak banget dan cozy tapi pas nyampe sana malah penuh banget terus musiknya kenceng banget bikin pusing trus pesanan kita lama banget datengnya sampe akhirnya kita cuma ngobrol sebentar doang dan langsung pulang karena udah gak nyaman banget disitu. Padahal udah booking meja dari dua hari sebelumnya tapi tetep aja gak dikasih tempat duduk yang sesuai sama request, akhirnya kita duduk di pojokan yang sempit dan deket banget sama toilet jadi sering bau dan banyak orang lalu lalang. Gak cuma itu, harga makanannya juga mahal tapi rasanya biasa aja dan porsi dikit, bener-bener kecewa banget sih kali ini.",
+          "edited_text": "Teman saya mengajak bertemu di kafe yang katanya sangat enak dan nyaman. Namun, saat kami sampai di sana, kafe itu malah sangat penuh dan musiknya sangat keras sehingga membuat pusing. Pesanan kami juga lama sekali datangnya, sampai akhirnya kami hanya mengobrol sebentar dan langsung pulang karena sudah sangat tidak nyaman di sana. Padahal, kami sudah memesan meja sejak dua hari sebelumnya, tetapi tetap saja tidak diberi tempat duduk yang sesuai dengan permintaan. Akhirnya, kami duduk di pojok yang sempit dan sangat dekat dengan toilet sehingga sering tercium bau dan banyak orang lalu-lalang. Tidak hanya itu, harga makanannya juga mahal, tetapi rasanya biasa saja dan porsinya sedikit. Kali ini saya benar-benar sangat kecewa.",
+          "condensed_summary": "Pertemuan di kafe mengecewakan karena tempat penuh, bising, pelayanan lambat, dan harga tidak sebanding.",
+          "annotation_list": [
+            {
+              "original_text": "Temen saya ngajak ketemuan di cafe yang katanya enak banget dan cozy",
+              "corrected_text": "Teman saya mengajak bertemu di kafe yang katanya sangat enak dan nyaman",
+              "comments": "Bentuk baku \"teman\", \"mengajak bertemu\", \"kafe\", \"sangat\"; kata asing \"cozy\" diganti padanannya."
+            },
+            {
+              "original_text": "tapi pas nyampe sana malah penuh banget terus musiknya kenceng banget bikin pusing trus pesanan kita",
+              "corrected_text": ". Namun, saat kami sampai di sana, kafe itu malah sangat penuh dan musiknya sangat keras sehingga membuat pusing. Pesanan kami",
+              "comments": "Kalimat beruntun dipecah; \"kami\" (tidak termasuk pembaca) lebih tepat daripada \"kita\"; ragam cakapan diganti bentuk baku."
+            },
+            {
+              "original_text": "lama banget datengnya sampe akhirnya kita cuma ngobrol sebentar doang",
+              "corrected_text": "lama sekali datangnya, sampai akhirnya kami hanya mengobrol sebentar",
+              "comments": "Bentuk baku; \"doang\" berlebihan setelah \"hanya\"."
+            },
+            {
+              "original_text": "udah gak nyaman banget disitu. Padahal udah booking meja dari",
+              "corrected_text": "sudah sangat tidak nyaman di sana. Padahal, kami sudah memesan meja sejak",
+              "comments": "\"di sana\" ditulis terpisah; subjek \"kami\" ditambahkan; \"booking\" diganti \"memesan\"; koma setelah \"Padahal\"."
+            },
+            {
+              "original_text": "tapi tetep aja gak dikasih tempat duduk yang sesuai sama request, akhirnya kita duduk di pojokan",
+              "corrected_text": ", tetapi tetap saja tidak diberi tempat duduk yang sesuai dengan permintaan. Akhirnya, kami duduk di pojok",
+              "comments": "Bentuk baku; \"request\" diganti \"permintaan\"; kalimat dipisah dengan titik."
+            },
+            {
+              "original_text": "deket banget sama toilet jadi sering bau dan banyak orang lalu lalang",
+              "corrected_text": "sangat dekat dengan toilet sehingga sering tercium bau dan banyak orang lalu-lalang",
+              "comments": "Bentuk baku; \"tercium\" ditambahkan agar kalimat jelas; kata ulang berubah bunyi memakai tanda hubung."
+            },
+            {
+              "original_text": "Gak cuma itu, harga makanannya juga mahal tapi rasanya biasa aja dan porsi dikit, bener-bener kecewa banget sih kali ini.",
+              "corrected_text": "Tidak hanya itu, harga makanannya juga mahal, tetapi rasanya biasa saja dan porsinya sedikit. Kali ini saya benar-benar sangat kecewa.",
+              "comments": "Bentuk baku; partikel \"sih\" dihapus; subjek \"saya\" ditambahkan dalam kalimat terpisah."
+            }
+          ],
+          "page": 1
+        },
+        {
+          "original_text": "Waktu saya lagi mau belajar buat ujian, tiba-tiba listrik mati dan saya gak bisa ngapa-ngapain karena baterai laptop juga udah lowbat dan jaringan wifi juga mati, jadi saya cuma bisa nunggu sampe listrik nyala lagi tapi sayangnya malah nyala malem-malem pas saya udah ngantuk dan gak bisa fokus lagi. Saya udah siapin semua catetan dan buku, bahkan udah niat buat belajar sampe tengah malem tapi semua rencana jadi gagal. Akhirnya saya cuma bisa baca-baca sebentar dari buku pake senter hp yang baterainya juga hampir abis. Besoknya pas ujian saya ngerasa gak maksimal dan ngerjainnya asal-asalan karena banyak yang gak kebaca dan gak sempet dipelajarin semalem.",
+          "edited_text": "Ketika saya hendak belajar untuk ujian, tiba-tiba listrik padam dan saya tidak bisa melakukan apa-apa karena baterai laptop sudah lemah dan jaringan Wi-Fi juga mati. Jadi, saya hanya bisa menunggu sampai listrik menyala lagi. Sayangnya, listrik baru menyala larut malam ketika saya sudah mengantuk dan tidak bisa fokus lagi. Saya sudah menyiapkan semua catatan dan buku, bahkan sudah berniat belajar sampai tengah malam, tetapi semua rencana itu gagal. Akhirnya, saya hanya bisa membaca sebentar dari buku dengan senter ponsel yang baterainya juga hampir habis. Keesokan harinya, saat ujian, saya merasa tidak maksimal dan mengerjakannya asal-asalan karena banyak materi yang tidak terbaca dan tidak sempat dipelajari semalam.",
+          "condensed_summary": "Listrik padam membuat persiapan ujian gagal sehingga penulis mengerjakan ujian dengan tidak maksimal.",
+          "annotation_list": [
+            {
+              "original_text": "Waktu saya lagi mau belajar buat ujian, tiba-tiba listrik mati dan saya gak bisa ngapa-ngapain",
+              "corrected_text": "Ketika saya hendak belajar untuk ujian, tiba-tiba listrik padam dan saya tidak bisa melakukan apa-apa",
+              "comments": "Ragam cakapan diganti bentuk baku."
+            },
+            {
+              "original_text": "baterai laptop juga udah lowbat dan jaringan wifi juga mati, jadi saya cuma bisa nunggu sampe listrik nyala lagi",
+              "corrected_text": "baterai laptop sudah lemah dan jaringan Wi-Fi juga mati. Jadi, saya hanya bisa menunggu sampai listrik menyala lagi",
+              "comments": "\"lowbat\" diganti padanannya; penulisan \"Wi-Fi\"; kalimat dipecah dan koma setelah \"Jadi\"; \"juga\" ganda dihapus."
+            },
+            {
+              "original_text": "tapi sayangnya malah nyala malem-malem pas saya udah ngantuk dan gak bisa",
+              "corrected_text": ". Sayangnya, listrik baru menyala larut malam ketika saya sudah mengantuk dan tidak bisa",
+              "comments": "Kalimat baru dengan subjek jelas; bentuk baku."
+            },
+            {
+              "original_text": "Saya udah siapin semua catetan dan buku, bahkan udah niat buat belajar sampe tengah malem tapi semua rencana jadi gagal.",
+              "corrected_text": "Saya sudah menyiapkan semua catatan dan buku, bahkan sudah berniat belajar sampai tengah malam, tetapi semua rencana itu gagal.",
+              "comments": "Bentuk baku dan koma sebelum \"tetapi\"."
+            },
+            {
+              "original_text": "Akhirnya saya cuma bisa baca-baca sebentar dari buku pake senter hp yang baterainya juga hampir abis.",
+              "corrected_text": "Akhirnya, saya hanya bisa membaca sebentar dari buku dengan senter ponsel yang baterainya juga hampir habis.",
+              "comments": "Koma setelah keterangan awal kalimat; bentuk baku."
+            },
+            {
+              "original_text": "Besoknya pas ujian saya ngerasa gak maksimal dan ngerjainnya asal-asalan karena banyak yang gak kebaca dan gak sempet dipelajarin semalem.",
+              "corrected_text": "Keesokan harinya, saat ujian, saya merasa tidak maksimal dan mengerjakannya asal-asalan karena banyak materi yang tidak terbaca dan tidak sempat dipelajari semalam.",
+              "comments": "Bentuk baku; kata \"materi\" ditambahkan agar jelas; keterangan waktu diapit koma."
+            }
+          ],
+          "page": 2
+        },
+        {
+          "original_text": "Saya kemaren itu pergi ke kantor buat ngambil dokumen yang katanya udah siap, tapi sampe disana malah petugasnya bilang belum selesai dan saya disuruh balik lagi besok padahal saya udah minta hari sebelumnya biar bisa langsung diambil tapi tetep aja belum kelar jadi saya kesel banget dan akhirnya saya tinggalin aja dokumennya karena saya udah telat ke tempat lain. Trus waktu pulang juga macet banget sampe saya duduk aja di angkot hampir satu jam gara-gara ada kecelakaan di depan yang bikin jalanan ditutup. Saya juga lupa bawa payung jadi pas hujan deres saya kehujanan dan sampe rumah basah kuyup dan malah dimarahin mama karena sepatu juga kotor banget.",
+          "edited_text": "Kemarin saya pergi ke kantor untuk mengambil dokumen yang katanya sudah siap. Akan tetapi, sesampainya di sana, petugasnya malah mengatakan bahwa dokumen itu belum selesai, dan saya disuruh kembali lagi besok. Padahal, saya sudah memintanya sejak hari sebelumnya agar dokumen bisa langsung diambil, tetapi tetap saja belum selesai. Saya sangat kesal dan akhirnya meninggalkan dokumen itu karena saya sudah terlambat ke tempat lain. Lalu, saat pulang, jalanan sangat macet sehingga saya duduk di angkot hampir satu jam karena ada kecelakaan di depan yang membuat jalan ditutup. Saya juga lupa membawa payung sehingga saat hujan deras saya kehujanan, sampai di rumah basah kuyup, dan malah dimarahi Mama karena sepatu saya juga sangat kotor.",
+          "condensed_summary": "Penulis gagal mengambil dokumen di kantor, terjebak macet, lalu kehujanan dalam perjalanan pulang.",
+          "annotation_list": [
+            {
+              "original_text": "Saya kemaren itu pergi ke kantor buat ngambil",
+              "corrected_text": "Kemarin saya pergi ke kantor untuk mengambil",
+              "comments": "Bentuk baku \"kemarin\", \"untuk\", dan \"mengambil\"; kata \"itu\" tidak diperlukan."
+            },
+            {
+              "original_text": "udah siap, tapi sampe disana malah petugasnya bilang",
+              "corrected_text": "sudah siap. Akan tetapi, sesampainya di sana, petugasnya malah mengatakan bahwa dokumen itu",
+              "comments": "Kalimat terlalu panjang dipecah dengan titik; \"di sana\" ditulis terpisah; ragam cakapan diganti bentuk baku."
+            },
+            {
+              "original_text": "balik lagi besok padahal saya udah minta",
+              "corrected_text": "kembali lagi besok. Padahal, saya sudah memintanya sejak",
+              "comments": "Kalimat dipisah, koma setelah konjungsi antarkalimat \"Padahal\", dan bentuk baku."
+            },
+            {
+              "original_text": "biar bisa langsung diambil tapi tetep aja belum kelar jadi saya kesel banget dan akhirnya saya tinggalin aja dokumennya karena saya udah telat",
+              "corrected_text": "agar dokumen bisa langsung diambil, tetapi tetap saja belum selesai. Saya sangat kesal dan akhirnya meninggalkan dokumen itu karena saya sudah terlambat",
+              "comments": "Kalimat beruntun dipecah; \"agar\", \"tetapi\", \"selesai\", \"sangat kesal\", \"meninggalkan\", dan \"terlambat\" adalah bentuk baku."
+            },
+            {
+              "original_text": "Trus waktu pulang juga macet banget sampe saya duduk aja",
+              "corrected_text": "Lalu, saat pulang, jalanan sangat macet sehingga saya duduk",
+              "comments": "\"Trus\" tidak baku; subjek \"jalanan\" ditambahkan agar jelas; \"sehingga\" menyatakan akibat."
+            },
+            {
+              "original_text": "gara-gara ada kecelakaan di depan yang bikin jalanan ditutup",
+              "corrected_text": "karena ada kecelakaan di depan yang membuat jalan ditutup",
+              "comments": "\"Gara-gara\" dan \"bikin\" adalah ragam cakapan."
+            },
+            {
+              "original_text": "lupa bawa payung jadi pas hujan deres",
+              "corrected_text": "lupa membawa payung sehingga saat hujan deras",
+              "comments": "Kata kerja berimbuhan baku, \"deras\" ejaan yang benar."
+            },
+            {
+              "original_text": "dan sampe rumah basah kuyup dan malah dimarahin mama karena sepatu juga kotor banget",
+              "corrected_text": ", sampai di rumah basah kuyup, dan malah dimarahi Mama karena sepatu saya juga sangat kotor",
+              "comments": "Rincian dipisah koma; \"dimarahi\" bentuk baku; \"Mama\" sebagai sapaan ditulis kapital; \"sangat kotor\" bentuk baku."
+            }
+          ],
+          "page": 2
         }
       ]
     }

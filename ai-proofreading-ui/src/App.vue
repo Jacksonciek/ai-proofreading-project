@@ -316,7 +316,7 @@
 
               <a
                 v-if="resultSource && resultSource.pdf"
-                :href="`${resultSource.pdf}#page=${resultSource.page}`"
+                :href="`${resultSource.pdf}#page=${result.page || resultSource.page}`"
                 target="_blank"
                 class="btn-secondary"
               >
@@ -325,7 +325,8 @@
             </div>
 
             <p v-if="resultSource" class="mt-3 text-xs text-gray-400">
-              Sumber: {{ resultSource.label }}
+              Sumber: {{ resultSource.label
+              }}{{ result.page ? `, halaman ${result.page}` : "" }}
             </p>
 
             <!-- Detailed Annotations -->

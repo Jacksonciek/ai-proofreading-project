@@ -47,8 +47,10 @@ function buildPdf(title, paragraphs) {
 }
 
 mkdirSync("public/samples", { recursive: true });
-for (const s of scenarios.filter((s) => s.mode === "document")) {
-  const pdf = buildPdf(TITLES[s.id] || s.label, s.output.map((r) => r.original_text));
+// Only the fictional samples listed in TITLES are generated; other PDFs
+// (e.g. the original test document) are real files and must not be overwritten.
+for (const s of scenarios.filter((s) => TITLES[s.id])) {
+  const pdf = buildPdf(TITLES[s.id], s.output.map((r) => r.original_text));
   writeFileSync("public/" + s.input, pdf, "latin1");
   console.log("wrote public/" + s.input);
 }

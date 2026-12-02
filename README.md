@@ -10,11 +10,11 @@
 | Backend | Python Flask: `POST /api/proofread/text`, `POST /api/proofread/document` | Dihapus. Diganti mock API di `ai-proofreading-ui/src/api/proofread.js` |
 | AI | LangChain + OpenAI GPT-4.1 (proofreading + OCR PDF via vision) | Hasil koreksi statis di `data/demo-scenarios.json` |
 | Export | XLSX di-upload ke Cloudinary | CSV dibuat langsung di browser |
-| Input | Teks bebas, upload PDF | Pilih 5 contoh teks (EN/ID) atau 2 dokumen contoh |
+| Input | Teks bebas, upload PDF | Pilih 6 contoh teks (EN/ID) atau 3 dokumen contoh |
 
 ## Yang disimulasikan
 - **Proofread teks**: chip contoh mengisi textarea (read-only). Hasil muncul setelah jeda ±400 ms (loading state tetap terlihat).
-- **Proofread dokumen**: upload dinonaktifkan. Ada 2 PDF contoh fiktif (`public/samples/`) dengan preview, plus tombol **Lihat sumber** yang membuka PDF di halaman terkait.
+- **Proofread dokumen**: upload dinonaktifkan. Ada 3 PDF contoh di `public/samples/` dengan preview, plus tombol **Lihat sumber** yang membuka PDF di halaman terkait.
 - **Download Report**: CSV (kolom sama dengan XLSX asli, tanpa kolom "Annotated").
 - **Reset demo**: mengosongkan pilihan dan hasil.
 - Tidak ada akun/login — aplikasi aslinya memang tidak punya auth.
@@ -46,4 +46,4 @@ cd ai-proofreading-ui
 node scripts/make-sample-pdfs.mjs
 ```
 
-Sumber data: contoh bahasa Inggris dari test asli (`tests/grammar_linter_test.py` di branch `master`). Contoh bahasa Indonesia dan kedua dokumen PDF adalah **contoh fiktif** buatan untuk demo ini.
+Sumber data: contoh bahasa Inggris dari test asli (`tests/grammar_linter_test.py` di branch `master`). Contoh teks "Stok barang habis" dan PDF `Contoh_Paragraf_Full_Page_Grammar_Berantakan.pdf` berasal dari data uji asli (Postman). Contoh bahasa Indonesia lainnya, `meeting-notes-en.pdf`, dan `surat-izin-id.pdf` adalah **contoh fiktif** buatan untuk demo ini. Skenario dokumen boleh punya `page` per paragraf di `output` supaya "Lihat sumber" membuka halaman yang tepat. Script PDF hanya membuat ulang PDF fiktif, tidak menyentuh PDF asli.
