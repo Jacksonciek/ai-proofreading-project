@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd ai-proofreading-ui && npm ci",
+  "buildCommand": "cd ai-proofreading-ui && npm run build",
+  "outputDirectory": "ai-proofreading-ui/dist"
+}
